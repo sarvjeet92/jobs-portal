@@ -9,29 +9,25 @@ class LoginController extends Controller
 {
     public function login(Request $request)
     {   
+        //dd($request);
         $data = $request->validate([
             'name' => ['required'],
             'user' => ['required', 'email'],
             'pass' => ['required'],
         ]);
 
-        $currenttime = time();
+        //dd($request);
 
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['user'],
-            'password'  => $data['pass'],
-            'created_at'=> $currenttime,
-            'updated_at' => $currenttime,
-        ]);
+        $user = User::where('email', $data['user'])
+            ->where('password', $data['pass'])
+            ->first();
 
+       // $request->session()->regenerate();
+       // $request->session()->put('user_id', $user->id);
 
-        
-        dd($request->all());
-
-
-    return redirect()
-        ->route('register.page');
+        return redirect()
+            ->route('dashboarda')
+            ->with('success', 'Login successful.');    
          
     }
 }
